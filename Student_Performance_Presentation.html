@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Academic Performance Prediction - Presentation</title>
+
+    <!-- Reveal.js from CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #0a0e1a;
+            --bg-card: #131829;
+            --bg-card-hover: #1a2035;
+            --accent-blue: #60a5fa;
+            --accent-purple: #a78bfa;
+            --accent-pink: #ec4899;
+            --accent-green: #34d399;
+            --accent-yellow: #fbbf24;
+            --accent-orange: #fb923c;
+            --accent-red: #f87171;
+            --accent-cyan: #22d3ee;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #1e293b;
+            --gradient-blue: linear-gradient(135deg, #3b82f6, #60a5fa);
+            --gradient-purple: linear-gradient(135deg, #7c3aed, #a78bfa);
+            --gradient-green: linear-gradient(135deg, #059669, #34d399);
+            --gradient-warm: linear-gradient(135deg, #f59e0b, #fbbf24);
+        }
+
+        .reveal {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .reveal .slides {
+            text-align: left;
+        }
+
+        .reveal .slides section {
+            padding: 30px 50px;
+        }
+
+        /* ── SLIDE TITLE ── */
+        .slide-title {
+            font-size: 2.2em;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            letter-spacing: -0.02em;
+        }
+
+        .slide-title-accent {
+            width: 80px;
+            height: 4px;
+            border-radius: 2px;
+            margin-bottom: 25px;
+        }
+
+        .accent-blue { background: var(--gradient-blue); }
+        .accent-purple { background: var(--gradient-purple); }
+        .accent-green { background: var(--gradient-green); }
+        .accent-warm { background: var(--gradient-warm); }
+        .accent-pink { background: linear-gradient(135deg, #db2777, #ec4899); }
+
+        /* ── BODY TEXT ── */
+        .body-text {
+            font-size: 0.82em;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 18px;
+            font-weight: 400;
+        }
+
+        .section-label {
+            font-size: 0.95em;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+            margin-top: 15px;
+        }
+
+        /* ── BULLET LIST ── */
+        .bullet-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .bullet-list li {
+            font-size: 0.78em;
+            color: var(--text-secondary);
+            padding: 6px 0 6px 22px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .bullet-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 13px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+        }
+
+        .bullet-list li.green::before { background: var(--accent-green); }
+        .bullet-list li.purple::before { background: var(--accent-purple); }
+        .bullet-list li.yellow::before { background: var(--accent-yellow); }
+        .bullet-list li.orange::before { background: var(--accent-orange); }
+        .bullet-list li.pink::before { background: var(--accent-pink); }
+        .bullet-list li.cyan::before { background: var(--accent-cyan); }
+
+        /* ── METRIC CARDS ── */
+        .metrics-row {
+            display: flex;
+            gap: 14px;
+            margin: 16px 0;
+            flex-wrap: wrap;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            background: var(--bg-card-hover);
+        }
+
+        .metric-value {
+            font-size: 1.6em;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 2px;
+        }
+
+        .metric-value.blue { color: var(--accent-blue); }
+        .metric-value.purple { color: var(--accent-purple); }
+        .metric-value.green { color: var(--accent-green); }
+        .metric-value.yellow { color: var(--accent-yellow); }
+        .metric-value.orange { color: var(--accent-orange); }
+        .metric-value.pink { color: var(--accent-pink); }
+        .metric-value.cyan { color: var(--accent-cyan); }
+
+        .metric-label {
+            font-size: 0.55em;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── TABLES ── */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.62em;
+            margin: 12px 0;
+        }
+
+        .data-table th {
+            background: linear-gradient(135deg, #1e3a6e, #1e3a8a);
+            color: white;
+            padding: 8px 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95em;
+            border: 1px solid #2d4a8a;
+        }
+
+        .data-table td {
+            padding: 6px 12px;
+            text-align: center;
+            color: #334155;
+            font-weight: 400;
+            border: 1px solid #e2e8f0;
+        }
+
+        .data-table tr:nth-child(even) td { background: #f1f5f9; }
+        .data-table tr:nth-child(odd) td { background: #ffffff; }
+
+        .data-table tr.highlight td {
+            background: linear-gradient(135deg, #dbeafe, #eff6ff) !important;
+            font-weight: 600;
+            color: #1e40af;
+        }
+
+        .data-table td.pass {
+            color: #059669;
+            font-weight: 700;
+        }
+
+        /* ── INFO CARD ── */
+        .info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 20px;
+            margin: 14px 0;
+        }
+
+        .info-card.green-border { border-left: 4px solid var(--accent-green); }
+        .info-card.yellow-border { border-left: 4px solid var(--accent-yellow); }
+        .info-card.blue-border { border-left: 4px solid var(--accent-blue); }
+        .info-card.purple-border { border-left: 4px solid var(--accent-purple); }
+
+        .info-card p {
+            font-size: 0.72em;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .info-card .card-title {
+            font-size: 0.8em;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .info-card .card-title.green { color: var(--accent-green); }
+        .info-card .card-title.yellow { color: var(--accent-yellow); }
+        .info-card .card-title.blue { color: var(--accent-blue); }
+
+        /* ── PIPELINE FLOW ── */
+        .pipeline-flow {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin: 18px 0;
+            flex-wrap: wrap;
+        }
+
+        .pipeline-step {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 8px;
+            text-align: center;
+            min-width: 95px;
+            flex: 1;
+        }
+
+        .pipeline-step .step-num {
+            font-size: 1.1em;
+            font-weight: 800;
+        }
+
+        .pipeline-step .step-label {
+            font-size: 0.5em;
+            color: var(--text-muted);
+            margin-top: 2px;
+            font-weight: 500;
+        }
+
+        .pipeline-arrow {
+            font-size: 0.9em;
+            color: var(--text-muted);
+        }
+
+        /* ── TWO COLUMN LAYOUT ── */
+        .two-col {
+            display: flex;
+            gap: 30px;
+        }
+
+        .two-col .col { flex: 1; }
+        .two-col .col-wide { flex: 1.3; }
+        .two-col .col-narrow { flex: 0.7; }
+
+        /* ── STEP ITEMS ── */
+        .step-item {
+            display: flex;
+            gap: 14px;
+            margin: 10px 0;
+            align-items: flex-start;
+        }
+
+        .step-bar {
+            width: 4px;
+            min-height: 50px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .step-content .step-title {
+            font-size: 0.78em;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .step-content .step-desc {
+            font-size: 0.65em;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ── FINDING ITEMS ── */
+        .finding-item {
+            display: flex;
+            gap: 14px;
+            margin: 12px 0;
+            align-items: flex-start;
+        }
+
+        .finding-bar {
+            width: 4px;
+            min-height: 45px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .finding-content .finding-title {
+            font-size: 0.78em;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .finding-content .finding-desc {
+            font-size: 0.65em;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ── TITLE SLIDE SPECIFIC ── */
+        .title-main {
+            font-size: 2.6em;
+            font-weight: 900;
+            color: var(--text-primary);
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 0;
+        }
+
+        .title-accent {
+            font-size: 2.6em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-top: 0;
+        }
+
+        .title-subtitle {
+            font-size: 1em;
+            color: var(--text-muted);
+            margin-top: 15px;
+            font-weight: 400;
+        }
+
+        .title-divider {
+            width: 100px;
+            height: 3px;
+            background: var(--gradient-purple);
+            border-radius: 2px;
+            margin: 20px auto;
+        }
+
+        .title-meta {
+            font-size: 0.75em;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .title-meta .highlight {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .authors {
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        /* ── SLIDE NUMBER ── */
+        .slide-num {
+            position: absolute;
+            bottom: 15px;
+            right: 30px;
+            font-size: 0.55em;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ── THANK YOU ── */
+        .thank-you {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .thank-you h2 {
+            font-size: 2em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ── BADGE ── */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.6em;
+            font-weight: 600;
+        }
+        .badge.green { background: rgba(34,197,94,0.15); color: var(--accent-green); }
+        .badge.blue { background: rgba(96,165,250,0.15); color: var(--accent-blue); }
+
+        /* Override reveal.js defaults */
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+            font-family: 'Inter', sans-serif;
+            text-transform: none;
+            font-weight: 700;
+        }
+
+        .reveal .slide-background {
+            background: var(--bg-dark);
+        }
+
+        .reveal p { margin: 0.3em 0; }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <!-- SLIDE 1: TITLE -->
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <section data-background-color="#0a0e1a">
+                <div style="text-align: center; padding-top: 40px;">
+                    <p class="title-main">Student Academic Performance</p>
+                    <p class="title-accent">Prediction System</p>
+                    <p class="title-subtitle">Machine Learning Project Presentation</p>
+                    <div class="title-divider"></div>
+                    <p class="authors">Sanu Mishra &nbsp;&bull;&nbsp; Mishika Maurya</p>
+                    <div class="title-meta" style="margin-top: 25px;">
+                        <span class="highlight">Best Model:</span> Ridge Regression &nbsp;|&nbsp;
+                        <span class="highlight">R&sup2; = 0.9460</span> &nbsp;|&nbsp;
+                        RMSE = 2.33<br>
+                        Dataset: 1000 Students &nbsp;|&nbsp; 13 Features &nbsp;|&nbsp; 6 Models Compared
+                    </div>
+                </div>
+                <div class="slide-num">1/15</div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <!-- SLIDE 2: PROBLEM STATEMENT -->
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <section data-background-color="#0a0e1a">
+                <h3 class="slide-title">Problem Statement</h3>
+                <div class="slide-title-accent accent-blue"></div>
+
+                <p class="body-text">
+                    Educational institutions face a persistent challenge: <strong style="color:#f1f5f9;">identifying students
+                    at risk of academic failure</strong> before final examinations, when interventions are still possible.
+                    Traditional approaches rely on manual faculty monitoring, which is subjective, inconsistent, and does not scale.
+                </p>
+
+                <p class="section-label">Key Challenges</p>
+                <ul class="bullet-list">
+                    <li>Single-variable indicators (e.g., attendance alone) are insufficient predictors of academic success</li>
+                    <li class="purple">Faculty-based manual monitoring is subjective and does not scale across large student populations</li>
+                    <li class="green">No data-driven system exists for early identification of at-risk students</li>
+                    <li class="yellow">Need for equitable predictions across gender and department subgroups</li>
+                </ul>
+
+                <div class="info-card yellow-border" style="margin-top: 18px;">
+                    <p style="color: #fbbf24; font-weight: 600;">
+                        Goal: Build an ML system that predicts student final exam scores (0-100) from
+                        multi-dimensional academic indicators, with R&sup2; &ge; 0.85 and RMSE &le; 6.0 points.
+                    </p>
+                </div>
+
+                <div class="slide-num">2/15</div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <!-- SLIDE 3: OBJECTIVES -->
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <section data-background-color="#0a0e1a">
+                <h3 class="slide-title">Objectives</h3>
+                <div class="slide-title-accent accent-purple"></div>
+
+                <p class="section-label" style="color: var(--accent-purple);">Primary Objective</p>
+                <p class="body-text">
+                    Predict a student's final exam score (continuous, 0–100) from observable academic
+                    indicators collected during the semester, using supervised regression techniques.
+                </p>
+
+                <p class="section-label" style="color: var(--accent-purple);">Secondary Objectives</p>
+                <ul class="bullet-list">
+                    <li class="purple">Identify the most important predictors of academic performance</li>
+                    <li>Compare 6 regression algorithms with GridSearchCV hyperparameter tuning</li>
+                    <li class="green">Segment students into performance bands (Fail / Poor / Average / Good / Excellent)</li>
+                    <li class="yellow">Conduct fairness/bias audit across gender and department subgroups</li>
+                    <li class="orange">Build a reusable, serialized ML pipeline for deployment</li>
+                    <li class="pink">Create an interactive Streamlit web app for real-time predictions</li>
+                </ul>
+
+                <div class="slide-num">3/15</div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <!-- SLIDE 4: DATASET DESCRIPTION -->
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <section data-background-color="#0a0e1a">
+                <h3 class="slide-title">Dataset Description</h3>
+                <div class="slide-title-accent accent-green"></div>
+
+                <div class="metrics-row">
+                    <div class="metric-card">
+                        <div class="metric-value blue">1,000</div>
+                        <div class="metric-label">Students</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value purple">13</div>
+                        <div class="metric-label">Raw Features</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value green">11</div>
+                        <div class="metric-label">Engineered Features</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value yellow">~5%</div>
+                        <div class="metric-label">Missing Values</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value cyan">50.65</div>
+                        <div class="metric-label">Mean Score</div>
+                    </div>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Feature</th><th>Type</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>attendance_pct</td><td>Float</td><td>% of classes attended</td></tr>
+                        <tr><td>assignment_avg</td><td>Float</td><td>Average assignment score</td></tr>
+                        <tr><td>internal_exam1 / exam2</td><td>Float</td><td>Internal assessment scores</td></tr>
+                        <tr><td>study_hours_day</td><td>Float</td><td>Daily study hours</td></tr>
+                        <tr><td>previous_gpa</td><td>Float</td><td>Prior semester GPA (0–10)</td></tr>
+                        <tr><td>class_participation</td><td>Float</td><td>Participation rating (1–10)</td></tr>
+                        <tr><td>library_visits</td><td>Integer</td><td>Library visits per month</td></tr>
+                        <tr><td>num_backlogs</td><td>Integer</td><td>Failed/backlog subjects</td></tr>
+                        <tr><td><strong>final_score</strong></td><td><strong>Float</strong></td><td><strong>TARGET — Final exam score (0–100)</strong></td></tr>
+                    </tbody>
+                </table>
+
+                <div class="slide-num">4/15</div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <!-- SLIDE 5: METHODOLOGY -->
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <section data-background-color="#0a0e1a">
+                <h3 class="slide-title">Methodology</h3>
+                <div class="slide-title-accent accent-blue"></div>
+
+                <p class="body-text">7-Stage End-to-End Machine Learning Pipeline:</p>
+
+                <div class="pipeline-flow">
+                    <div class="pipeline-step">
+                        <div class="step-num" style="color: var(--accent-blue);">1</div>
+                        <div class="step-label">Data<br>Generation</div>
+                    </div>
+                    <span class="pipeline-arrow">→</span>
+                    <div class="pipeline-step">
+                        <div class="step-num" style="color: var(--accent-purple);">2</div>
+                        <div class="step-label">Data<br>Cleaning</div>
+                    </div>
+                    <span class="pipeline-arrow">→</span>
+                    <div class="pipeline-step">
+                        <div class="step-num" style="color: var(--accent-green);">3</div>
+                        <div class="step-label">Feature<br>Engineering</div>
+                    </div>
+                    <span class="pipeline-arrow">→</span>
+                    <div class="pipeline-step">
+                        <div class="step-num" style="color: var(--accent-yellow);">4</div>
+                        <div class="step-label">Model<br>Training</div>
+                    </div>
+                    <span class="pipeline-arrow">→</span>
+                    <div class="pipeline-step">
+                        <div class="step-num" style="color: var(--accent-orange);">5</div>
+                        <div class="step-label">Model<br>Evaluation</div>
+                    </div>
+                    <span class="pipeline-arrow">→</span>
+                    <div class="pipeline-step">
+                        <div class="step-num" style="color: var(--accent-pink);">6</div>
+                        <div class="step-label">Visual-<br>ization</div>
+                    </div>
+                    <span class="pipeline-arrow">→</span>
+                    <div class="pipeline-step">
+                        <div class="step-num" style="color: var(--accent-cyan);">7</div>
+                        <div class="step-label">Serial-<br>ization</div>
+                    </div>
+                </div>
+
+                <p class="section-label">Key Decisions</p>
+                <ul class="bullet-list">
+                    <li>Problem Framing: Regression (predict exact score) over Classification</li>
+                    <li class="purple">Train/Test Split: 80/20 with random_state=42 for reproducibility</li>
+                    <li class="green">Validation: 5-Fold Cross-Validation (KFold, shuffle=True)</li>
+                    <li class="yellow">Scaling: StandardScaler — fit on training set only</li>
+                    <li class="orange">Tuning: Exhaustive GridSearchCV across all hyperparameter grids</li>
+                    <li class="pink">Metric: R&sup2; primary, RMSE tiebreaker, MAE and MAPE supplementary</li>
+                </ul>
+
+                <div class="slide-num">5/15</div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <!-- SLIDE 6: DATA PREPROCESSING -->
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <section data-background-color="#0a0e1a">
+                <h3 class="slide-title">Data Preprocessing</h3>
+                <div class="slide-title-accent accent-purple"></div>
+
+                <div class="step-item">
+                    <div class="step-bar" style="background: var(--accent-blue);"></div>
+                    <div class="step-content">
+                        <div class="step-title" style="color: var(--accent-blue);">Step 1: Column Removal</div>
+                        <div class="step-desc">Dropped student_id (non-predictive unique identifier)</div>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-bar" style="background: var(--accent-purple);"></div>
+                    <div class="step-content">
+                        <div class="step-title" style="color: var(--accent-purple);">Step 2: Duplicate Removal</div>
+                        <div class="step-desc">Identified and removed exact duplicate records to prevent data leakage</div>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-bar" style="background: var(--accent-green);"></div>
+                    <div class="step-content">
+                        <div class="step-title" style="color: var(--accent-green);">Step 3: Outlier Handling (IQR Winsorization)</div>
+                        <div class="step-desc">Capped outliers at Q1−1.5×IQR and Q3+1.5×IQR bounds — 67 outliers across 8 features</div>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-bar" style="background: var(--accent-yellow);"></div>
+                    <div class="step-content">
+                        <div class="step-title" style="color: var(--accent-yellow);">Step 4: Missingness Indicator Flags</div>
+                        <div class="step-desc">Created binary flags before imputation to capture MNAR (Missing Not At Random) patterns</div>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-bar" style="background: var(--accent-orange);"></div>
+                    <div class="step-content">
+                        <div class="step-title" style="color: var(--accent-orange);">Step 5: Median Imputation</div>
+                        <div class="step-desc">Robust to outlier skew — applied via sklearn SimpleImputer to 3 columns (~5% each)</div>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-bar" style="background: var(--accent-pink);"></div>
+                    <div class="step-content">
+                        <div class="step-title" style="color: var(--accent-pink);">Step 6: Feature Scaling (StandardScaler)</div>
+                        <div class="step-desc">Zero mean, unit variance — fit on training set only, applied to both train and test</div>
+                    </div>
+                </div>
+
+                <div class="slide-num">6/15</div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <!-- SLIDE 7: EDA -->
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <section data-background-color="#0a0e1a">
+                <h3 class="slide-title">Exploratory Data Analysis</h3>
+                <div class="slide-title-accent accent-green"></div>
+
+                <div class="two-col">
+                    <div class="col">
+                        <p class="section-label" style="color: var(--accent-green);">Top Features by |Correlation|</p>
+                        <table class="data-table">
+                            <thead><tr><th>Rank</th><th>Feature</th><th>|r|</th></tr></thead>
+                            <tbody>
+                                <tr><td>1</td><td>academic_index</td><td><strong>0.948</strong></td></tr>
+                                <tr><td>2</td><td>gpa_attendance_intxn</td><td>0.895</td></tr>
+                                <tr><td>3</td><td>internal_exam1</td><td>0.893</td></tr>
+                                <tr><td>4</td><td>internal_avg</td><td>0.893</td></tr>
+                                <tr><td>5</td><td>internal_exam2</td><td>0.863</td></tr>
+                                <tr><td>6</td><td>previous_gpa</td><td>0.855</td></tr>
+                                <tr><td>7</td><td>assignment_avg</td><td>0.840</td></tr>
+                                <tr><td>8</td><td>attendance_pct</td><td>0.818</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col">
+                        <p class="section-label" style="color: var(--accent-green);">Key Insights</p>
+                        <ul class="bullet-list">
+                            <li class="green">Target normally distributed (mean=50.65, std=10.95)</li>
+                            <li>academic_index is strongest predictor (r=0.948)</li>
+                            <li class="purple">Attendance shows strong linear relationship (r=0.818)</li>
+                            <li class="yellow">Missing values in 3 columns (~5% each)</li>
+                            <li class="orange">No severe multicollinearity after feature engineering</li>
+                        </ul>
+
+                        <p class="section-label" style="color: var(--accent-green); margin-top:14px;">Performance Bands</p>
+                        <table class="data-table" style="font-size: 0.58em;">
+                            <thead><tr><th>Band</th><th>Range</th></tr></thead>
+                            <tbody>
+                                <tr><td>🟢 Excellent</td><td>85 – 100</td></tr>
+                                <tr><td>🔵 Good</td><td>70 – 84</td></tr>
+                                <tr><td>🟡 Average</td><td>55 – 69</td></tr>
+                                <tr><td>🟠 Poor</td><td>40 – 54</td></tr>
+                                <tr><td>🔴 Fail</td><td>0 – 39</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="slide-num">7/15</div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <!-- SLIDE 8: FEATURE ENGINEERING -->
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <section data-background-color="#0a0e1a">
+                <h3 class="slide-title">Feature Engineering</h3>
+                <div class="slide-title-accent accent-warm"></div>
+
+                <p class="body-text">11 engineered features created from domain knowledge:</p>
+
+                <table class="data-table">
+                    <thead><tr><th>Feature</th><th>Formula / Logic</th><th>Rationale</th></tr></thead>
+                    <tbody>
+                        <tr><td>internal_avg</td><td>(exam1 + exam2) / 2</td><td>Consolidated assessment</td></tr>
+                        <tr><td>internal_consistency</td><td>std(exam1, exam2)</td><td>Performance variance</td></tr>
+                        <tr><td>academic_index</td><td>0.4×internal + 0.3×assign + 0.3×gpa×10</td><td>Composite strength</td></tr>
+                        <tr><td>attendance_bin</td><td>Binned into 5 ordinal bands</td><td>Non-linear effects</td></tr>
+                        <tr><td>study_efficiency</td><td>study_hours × attendance/100</td><td>Effective study time</td></tr>
+                        <tr><td>engagement_score</td><td>participation + library_visits</td><td>Holistic engagement</td></tr>
+                        <tr><td>backlog_penalty</td><td>1 if backlogs &gt; 0</td><td>Binary risk flag</td></tr>
+                        <tr><td>high_performer_flag</td><td>1 if GPA &ge; 8</td><td>Top-tier indicator</td></tr>
+                        <tr><td>gpa_attendance_intxn</td><td>GPA × attendance_pct</td><td>Interaction effect</td></tr>
+                        <tr><td>exam_trend</td><td>exam2 − exam1</td><td>Performance trajectory</td></tr>
+                        <tr><td>total_academic_load</td><td>semester × num_backlogs</td><td>Cumulative stress</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-card blue-border" style="margin-top: 8px;">
+                    <p><strong style="color: var(--accent-blue);">Encoding:</strong> One-Hot Encoding (drop_first=True)
+                    for gender and department. Total features after engineering: <strong style="color:#f1f5f9;">29</strong></p>
+                </div>
+
+                <div class="slide-num">8/15</div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <!-- SLIDE 9: MODELS USED -->
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <section data-background-color="#0a0e1a">
+                <h3 class="slide-title">Models Used</h3>
+                <div class="slide-title-accent accent-blue"></div>
+
+                <p class="body-text">6 regression models trained with exhaustive GridSearchCV hyperparameter tuning:</p>
+
+                <table class="data-table">
+                    <thead><tr><th>Model</th><th>Type</th><th>Regularization</th><th>Key Idea</th></tr></thead>
+                    <tbody>
+                        <tr><td>Linear Regression</td><td>Linear</td><td>None</td><td>OLS baseline</td></tr>
+                        <tr class="highlight"><td><strong>Ridge Regression ⭐</strong></td><td>Linear</td><td>L2 (alpha)</td><td>Handles collinearity</td></tr>
+                        <tr><td>Lasso Regression</td><td>Linear</td><td>L1 (alpha)</td><td>Feature selection</td></tr>
+                        <tr><td>Decision Tree</td><td>Non-linear</td><td>Depth + Pruning</td><td>Interpretable splits</td></tr>
+                        <tr><td>Random Forest</td><td>Ensemble</td><td>Bagging</td><td>Variance reduction</td></tr>
+                        <tr><td>Gradient Boosting</td><td>Ensemble</td><td>Boosting</td><td>Sequential correction</td></tr>
+                    </tbody>
+                </table>
+
+                <p class="section-label">Tuned Hyperparameters (Best Found)</p>
+                <table class="data-table">
+                    <thead><tr><th>Model</th><th>Best Parameters</th></tr></thead>
+                    <tbody>
+                        <tr><td>Ridge</td><td>alpha = 5.0</td></tr>
+                        <tr><td>Lasso</td><td>alpha = 0.05</td></tr>
+                        <tr><td>Decision Tree</td><td>max_depth=5, min_samples_split=10, ccp_alpha=0.0</td></tr>
+                        <tr><td>Random Forest</td><td>n_estimators=150, max_depth=12, min_samples_split=5</td></tr>
+                        <tr><td>Gradient Boosting</td><td>n_estimators=150, learning_rate=0.05, max_depth=3</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="slide-num">9/15</div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <!-- SLIDE 10: RESULTS -->
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <section data-background-color="#0a0e1a">
+                <h3 class="slide-title">Results</h3>
+                <div class="slide-title-accent accent-green" style="width: 60px;"></div>
+
+                <div class="metrics-row">
+                    <div class="metric-card">
+                        <div class="metric-value green">0.9460</div>
+                        <div class="metric-label">Test R&sup2;</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value blue">2.33</div>
+                        <div class="metric-label">RMSE</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value purple">1.85</div>
+                        <div class="metric-label">MAE</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value yellow">3.79%</div>
+                        <div class="metric-label">MAPE</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value orange">0.9425</div>
+                        <div class="metric-label">CV R&sup2;</div>
+                    </div>
+                </div>
+
+                <p class="section-label" style="color: var(--accent-green);">
+                    Best Model: Ridge Regression &nbsp;<span class="badge green">SELECTED</span>
+                </p>
+
+                <table class="data-table">
+                    <thead><tr><th>Model</th><th>RMSE</th><th>MAE</th><th>R&sup2;</th><th>MAPE</th><th>CV R&sup2;</th></tr></thead>
+                    <tbody>
+                        <tr><td>Linear Regression</td><td>2.35</td><td>1.88</td><td>0.9450</td><td>3.84%</td><td>0.9424</td></tr>
+                        <tr class="highlight"><td><strong>Ridge Regression ⭐</strong></td><td><strong>2.33</strong></td><td><strong>1.85</strong></td><td><strong>0.9460</strong></td><td><strong>3.79%</strong></td><td><strong>0.9425</strong></td></tr>
+                        <tr><td>Lasso Regression</td><td>2.33</td><td>1.86</td><td>0.9457</td><td>3.80%</td><td>0.9431</td></tr>
+                        <tr><td>Decision Tree</td><td>3.36</td><td>2.64</td><td>0.8873</td><td>5.49%</td><td>0.8956</td></tr>
+                        <tr><td>Random Forest</td><td>2.81</td><td>2.24</td><td>0.9214</td><td>4.55%</td><td>0.9235</td></tr>
+                        <tr><td>Gradient Boosting</td><td>2.68</td><td>2.15</td><td>0.9284</td><td>4.38%</td><td>0.9306</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="info-card green-border" style="margin-top: 6px;">
+                    <p style="color: var(--accent-green); font-weight: 600;">
+                        Ridge Regression explains 94.6% of variance with a prediction error of only ±2.33 score points.
+                    </p>
+                </div>
+
+                <div class="slide-num">10/15</div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <!-- SLIDE 11: DEMO SCREENSHOTS -->
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <section data-background-color="#0a0e1a">
+                <h3 class="slide-title">Demo: Dashboard & Visualizations</h3>
+                <div class="slide-title-accent accent-pink"></div>
+
+                <p class="body-text">12-panel dark-themed evaluation dashboard generated by the pipeline:</p>
+
+                <div class="two-col">
+                    <div class="col">
+                        <p class="section-label" style="color: var(--accent-pink);">Dashboard Panels</p>
+                        <ul class="bullet-list">
+                            <li class="pink">Final Score Distribution (Histogram)</li>
+                            <li>Feature Correlation Heatmap</li>
+                            <li class="green">Model Comparison — R&sup2; Score</li>
+                            <li class="purple">Actual vs Predicted Scatter Plot</li>
+                            <li class="yellow">Residual Plot (Homoscedasticity)</li>
+                            <li class="orange">Model Comparison — RMSE</li>
+                            <li>Feature Importance (Gradient Boosting)</li>
+                            <li class="cyan">Attendance vs Final Score</li>
+                            <li class="pink">5-Fold CV R&sup2; Comparison</li>
+                            <li class="green">Study Hours vs Final Score</li>
+                            <li class="purple">Previous GPA vs Final Score</li>
+                            <li class="yellow">Student Performance Band Distribution</li>
+                        </ul>
+                    </div>
+                    <div class="col">
+                        <p class="section-label" style="color: var(--accent-pink);">Streamlit Web App Features</p>
+                        <ul class="bullet-list">
+                            <li class="pink">Interactive input sliders for all student features</li>
+                            <li>Real-time score prediction with performance band</li>
+                            <li class="green">Student profile summary table</li>
+                            <li class="purple">Personalized academic recommendations</li>
+                            <li class="yellow">Model info sidebar with metrics</li>
+                        </ul>
+
+                        <div class="info-card purple-border" style="margin-top: 14px;">
+                            <p class="card-title" style="color: var(--accent-purple);">Tech Stack</p>
+                            <p>Python 3.x • scikit-learn • pandas • matplotlib • seaborn • Streamlit • fpdf2 • pickle</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-num">11/15</div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <!-- SLIDE 12: FAIRNESS AUDIT -->
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <section data-background-color="#0a0e1a">
+                <h3 class="slide-title">Fairness & Bias Audit</h3>
+                <div class="slide-title-accent accent-green"></div>
+
+                <div class="two-col">
+                    <div class="col">
+                        <p class="section-label" style="color: var(--accent-blue);">Gender Subgroup</p>
+                        <table class="data-table">
+                            <thead><tr><th>Gender</th><th>Sample</th><th>R&sup2;</th></tr></thead>
+                            <tbody>
+                                <tr><td>Male</td><td>n = 95</td><td><strong>0.9474</strong></td></tr>
+                                <tr><td>Female</td><td>n = 105</td><td><strong>0.9441</strong></td></tr>
+                            </tbody>
+                        </table>
+                        <div class="info-card green-border" style="margin-top: 10px;">
+                            <p style="color: var(--accent-green);">Gender parity: <strong>0.004 R&sup2;</strong> (threshold: 0.05) ✅</p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <p class="section-label" style="color: var(--accent-blue);">Department Subgroup</p>
+                        <table class="data-table">
+                            <thead><tr><th>Dept</th><th>Sample</th><th>R&sup2;</th></tr></thead>
+                            <tbody>
+                                <tr><td>CS</td><td>n = 37</td><td>0.9229</td></tr>
+                                <tr><td>IT</td><td>n = 43</td><td>0.9307</td></tr>
+                                <tr><td>ECE</td><td>n = 44</td><td>0.9384</td></tr>
+                                <tr><td>ME</td><td>n = 30</td><td><strong>0.9744</strong></td></tr>
+                                <tr><td>CE</td><td>n = 46</td><td>0.9354</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="info-card green-border" style="margin-top: 14px;">
+                    <p style="font-size: 0.8em;">
+                        <strong style="color: var(--accent-green); font-size: 1.1em;">✅ Fairness Audit: PASSED</strong><br>
+                        All subgroups achieve R&sup2; &gt; 0.92. No systematic bias detected across gender or department.
+                        The model performs equitably for all demographic groups.
+                    </p>
+                </div>
+
+                <div class="slide-num">12/15</div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <!-- SLIDE 13: CONCLUSION -->
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <section data-background-color="#0a0e1a">
+                <h3 class="slide-title">Conclusion</h3>
+                <div class="slide-title-accent accent-green"></div>
+
+                <ul class="bullet-list">
+                    <li class="green">Built an end-to-end ML pipeline predicting final exam scores with <strong style="color:#f1f5f9;">94.6% variance explained</strong> (R&sup2; = 0.9460)</li>
+                    <li class="purple"><strong style="color:#f1f5f9;">Ridge Regression</strong> selected as best model — outperforms 5 others with RMSE of only 2.33 points</li>
+                    <li>Attendance, assignments, and the engineered <strong style="color:#f1f5f9;">academic_index</strong> are the strongest predictors</li>
+                    <li class="yellow">Fairness audit confirms equitable predictions — gender parity within 0.004 R&sup2;</li>
+                    <li class="orange">Deployed as interactive <strong style="color:#f1f5f9;">Streamlit web app</strong> with real-time prediction and recommendations</li>
+                </ul>
+
+                <p class="section-label" style="color: var(--accent-green); margin-top: 14px;">Success Criteria</p>
+                <table class="data-table">
+                    <thead><tr><th>Criteria</th><th>Target</th><th>Achieved</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>Test R&sup2;</td><td>&ge; 0.85</td><td>0.9460</td><td class="pass">✅ PASSED</td></tr>
+                        <tr><td>Test RMSE</td><td>&le; 6.0 pts</td><td>2.33</td><td class="pass">✅ PASSED</td></tr>
+                        <tr><td>CV R&sup2;</td><td>&ge; 0.55</td><td>0.9425</td><td class="pass">✅ PASSED</td></tr>
+                        <tr><td>MAPE</td><td>&le; 10%</td><td>3.79%</td><td class="pass">✅ PASSED</td></tr>
+                        <tr><td>Models Trained</td><td>&ge; 4</td><td>6</td><td class="pass">✅ PASSED</td></tr>
+                        <tr><td>Fairness Parity</td><td>R&sup2; within 0.05</td><td>0.004</td><td class="pass">✅ PASSED</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="slide-num">13/15</div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <!-- SLIDE 14: FUTURE SCOPE -->
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <section data-background-color="#0a0e1a">
+                <h3 class="slide-title">Future Scope</h3>
+                <div class="slide-title-accent accent-purple"></div>
+
+                <div class="finding-item">
+                    <div class="finding-bar" style="background: var(--accent-blue);"></div>
+                    <div class="finding-content">
+                        <div class="finding-title" style="color: var(--accent-blue);">Real-World Data Integration</div>
+                        <div class="finding-desc">Integrate actual student records from LMS platforms (Moodle, Blackboard, Canvas) for validation on real-world distributions.</div>
+                    </div>
+                </div>
+                <div class="finding-item">
+                    <div class="finding-bar" style="background: var(--accent-purple);"></div>
+                    <div class="finding-content">
+                        <div class="finding-title" style="color: var(--accent-purple);">Advanced Models (XGBoost, LightGBM, LSTM)</div>
+                        <div class="finding-desc">Explore gradient boosting variants and neural network architectures for temporal patterns in weekly scores.</div>
+                    </div>
+                </div>
+                <div class="finding-item">
+                    <div class="finding-bar" style="background: var(--accent-green);"></div>
+                    <div class="finding-content">
+                        <div class="finding-title" style="color: var(--accent-green);">Explainability with SHAP Values</div>
+                        <div class="finding-desc">Add SHapley Additive exPlanations for per-student feature contribution analysis in educator reports.</div>
+                    </div>
+                </div>
+                <div class="finding-item">
+                    <div class="finding-bar" style="background: var(--accent-yellow);"></div>
+                    <div class="finding-content">
+                        <div class="finding-title" style="color: var(--accent-yellow);">FastAPI REST Deployment</div>
+                        <div class="finding-desc">Build a REST endpoint for programmatic real-time predictions, enabling LMS and SIS integration.</div>
+                    </div>
+                </div>
+                <div class="finding-item">
+                    <div class="finding-bar" style="background: var(--accent-orange);"></div>
+                    <div class="finding-content">
+                        <div class="finding-title" style="color: var(--accent-orange);">Temporal Features & Dynamic Risk Assessment</div>
+                        <div class="finding-desc">Capture score trends across weeks and semesters using time-series features for continuous monitoring.</div>
+                    </div>
+                </div>
+                <div class="finding-item">
+                    <div class="finding-bar" style="background: var(--accent-pink);"></div>
+                    <div class="finding-content">
+                        <div class="finding-title" style="color: var(--accent-pink);">Student Self-Monitoring Dashboard</div>
+                        <div class="finding-desc">Create a student-facing interface showing predicted trajectory and personalized improvement suggestions.</div>
+                    </div>
+                </div>
+
+                <div class="slide-num">14/15</div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <!-- SLIDE 15: THANK YOU -->
+            <!-- ═══════════════════════════════════════════════════════ -->
+            <section data-background-color="#0a0e1a">
+                <div style="text-align: center; padding-top: 80px;">
+                    <div class="thank-you">
+                        <h2>Thank You!</h2>
+                    </div>
+
+                    <p style="font-size: 1em; color: var(--text-secondary); margin-top: 20px;">
+                        <strong style="color: var(--text-primary);">Sanu Mishra</strong> &nbsp;&bull;&nbsp;
+                        <strong style="color: var(--text-primary);">Mishika Maurya</strong>
+                    </p>
+
+                    <div class="title-divider" style="margin: 25px auto;"></div>
+
+                    <p style="font-size: 0.8em; color: var(--text-muted); line-height: 2;">
+                        Student Academic Performance Prediction System<br>
+                        Ridge Regression &nbsp;|&nbsp; R&sup2; = 0.9460 &nbsp;|&nbsp; RMSE = 2.33 &nbsp;|&nbsp; 6 Models Compared<br>
+                        <span style="color: var(--accent-green);">All Success Criteria PASSED ✅</span>
+                    </p>
+
+                    <div style="margin-top: 35px;">
+                        <p style="font-size: 0.65em; color: var(--text-muted);">
+                            Built with Python &bull; scikit-learn &bull; pandas &bull; matplotlib &bull; Streamlit &bull; fpdf2
+                        </p>
+                    </div>
+                </div>
+
+                <div class="slide-num">15/15</div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Reveal.js Script -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: false,
+            controls: true,
+            progress: true,
+            center: false,
+            transition: 'slide',
+            transitionSpeed: 'default',
+            backgroundTransition: 'fade',
+            width: 1100,
+            height: 750,
+            margin: 0.04,
+        });
+    </script>
+</body>
+</html>

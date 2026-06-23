@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Academic Performance Prediction — Cinematic Presentation</title>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- MathJax -->
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]}}</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+/* ═══════════════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100vw;height:100vh;overflow:hidden;font-family:'DM Sans',sans-serif;background:#060b18;color:#e2e8f0}
+
+/* ═══════════════════════════════════════════════════
+   CSS VARIABLES (Design Tokens)
+   ═══════════════════════════════════════════════════ */
+:root{
+  --bg:#060b18;
+  --glass:rgba(15,23,42,0.55);
+  --glass-border:rgba(148,163,184,0.12);
+  --accent-1:#60a5fa;  /* Blue */
+  --accent-2:#a78bfa;  /* Purple */
+  --accent-3:#34d399;  /* Green */
+  --accent-4:#fbbf24;  /* Amber */
+  --text-1:#f1f5f9;
+  --text-2:#94a3b8;
+  --text-3:#64748b;
+  --font-title:'Bebas Neue',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --radius:16px;
+  --radius-sm:10px;
+}
+
+/* ═══════════════════════════════════════════════════
+   AMBIENT GRADIENT ORBS
+   ═══════════════════════════════════════════════════ */
+.orb{position:fixed;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;z-index:0}
+.orb-1{width:55vmax;height:55vmax;top:-18%;left:-15%;background:radial-gradient(circle,#3b82f6 0%,transparent 70%);animation:float1 16s ease-in-out infinite alternate}
+.orb-2{width:50vmax;height:50vmax;bottom:-20%;right:-12%;background:radial-gradient(circle,#7c3aed 0%,transparent 70%);animation:float2 18s ease-in-out infinite alternate}
+.orb-3{width:40vmax;height:40vmax;top:40%;left:55%;background:radial-gradient(circle,#059669 0%,transparent 70%);animation:float3 14s ease-in-out infinite alternate}
+@keyframes float1{0%{transform:translate(0,0) scale(1)}100%{transform:translate(8vw,6vh) scale(1.15)}}
+@keyframes float2{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-6vw,-8vh) scale(1.1)}}
+@keyframes float3{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-5vw,7vh) scale(0.9)}}
+
+/* ═══════════════════════════════════════════════════
+   SLIDES LAYOUT
+   ═══════════════════════════════════════════════════ */
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .9s ease;z-index:1}
+.slide.active{opacity:1;pointer-events:auto;z-index:2}
+
+.slide-bg-img{position:absolute;inset:0;z-index:0;overflow:hidden;background-size:cover;background-position:center;transition:opacity .6s}
+.slide-bg-img.has-image::after{content:'';position:absolute;inset:0;background:rgba(6,11,24,0.7)}
+
+.slide-content{
+  position:relative;z-index:1;
+  width:min(92vw,1100px);
+  max-height:88vh;
+  overflow-y:auto;
+  padding:clamp(24px,4vw,48px) clamp(28px,4.5vw,56px);
+  background:var(--glass);
+  backdrop-filter:blur(24px) saturate(1.4);
+  -webkit-backdrop-filter:blur(24px) saturate(1.4);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);
+  scrollbar-width:thin;
+  scrollbar-color:rgba(148,163,184,0.2) transparent;
+}
+.slide-content::-webkit-scrollbar{width:5px}
+.slide-content::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.25);border-radius:4px}
+
+/* ═══════════════════════════════════════════════════
+   STAGGERED ENTRANCE ANIMATION
+   ═══════════════════════════════════════════════════ */
+.anim-up{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.slide.active .anim-up{opacity:1;transform:translateY(0)}
+.slide.active .anim-up:nth-child(1){transition-delay:.08s}
+.slide.active .anim-up:nth-child(2){transition-delay:.20s}
+.slide.active .anim-up:nth-child(3){transition-delay:.32s}
+.slide.active .anim-up:nth-child(4){transition-delay:.44s}
+.slide.active .anim-up:nth-child(5){transition-delay:.56s}
+.slide.active .anim-up:nth-child(6){transition-delay:.68s}
+.slide.active .anim-up:nth-child(7){transition-delay:.80s}
+.slide.active .anim-up:nth-child(8){transition-delay:.92s}
+.slide.active .anim-up:nth-child(9){transition-delay:1.04s}
+.slide.active .anim-up:nth-child(10){transition-delay:1.16s}
+.slide.active .anim-up:nth-child(11){transition-delay:1.28s}
+.slide.active .anim-up:nth-child(12){transition-delay:1.40s}
+
+/* ═══════════════════════════════════════════════════
+   TYPOGRAPHY
+   ═══════════════════════════════════════════════════ */
+.slide-tag{font-family:var(--font-mono);font-size:clamp(.65rem,.9vw,.8rem);font-weight:500;text-transform:uppercase;letter-spacing:.12em;padding:4px 14px;border-radius:20px;display:inline-block;margin-bottom:clamp(8px,1.2vw,14px)}
+.tag-blue{background:rgba(96,165,250,.12);color:var(--accent-1)}
+.tag-purple{background:rgba(167,139,250,.12);color:var(--accent-2)}
+.tag-green{background:rgba(52,211,153,.12);color:var(--accent-3)}
+.tag-amber{background:rgba(251,191,36,.12);color:var(--accent-4)}
+
+.slide-heading{font-family:var(--font-title);font-size:clamp(2rem,4.5vw,3.4rem);color:var(--text-1);letter-spacing:.04em;line-height:1.1;margin-bottom:clamp(6px,1vw,12px)}
+.slide-heading .gradient{background:linear-gradient(135deg,var(--accent-1),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.slide-sub{font-size:clamp(.85rem,1.3vw,1.05rem);color:var(--text-2);line-height:1.7;margin-bottom:clamp(12px,2vw,20px);font-weight:400}
+
+.section-label{font-family:var(--font-mono);font-size:clamp(.72rem,1vw,.82rem);font-weight:600;color:var(--accent-1);text-transform:uppercase;letter-spacing:.08em;margin:clamp(14px,2vw,22px) 0 clamp(6px,1vw,10px)}
+
+/* ═══════════════════════════════════════════════════
+   GLASS CARDS
+   ═══════════════════════════════════════════════════ */
+.glass-card{background:rgba(15,23,42,0.5);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:clamp(14px,2vw,20px);transition:transform .3s ease,box-shadow .3s ease}
+.glass-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(100px,14vw,150px),1fr));gap:clamp(10px,1.5vw,16px);margin:clamp(12px,2vw,18px) 0}
+.metric-card{text-align:center;padding:clamp(12px,1.8vw,18px) clamp(8px,1vw,12px)}
+.metric-val{font-family:var(--font-title);font-size:clamp(1.6rem,3.2vw,2.4rem);letter-spacing:.02em}
+.metric-lbl{font-family:var(--font-mono);font-size:clamp(.5rem,.7vw,.62rem);color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+.c-blue{color:var(--accent-1)}.c-purple{color:var(--accent-2)}.c-green{color:var(--accent-3)}.c-amber{color:var(--accent-4)}.c-pink{color:#ec4899}.c-cyan{color:#22d3ee}.c-red{color:#f87171}
+
+/* ═══════════════════════════════════════════════════
+   BULLETS
+   ═══════════════════════════════════════════════════ */
+.bullet-list{list-style:none;padding:0}
+.bullet-list li{font-size:clamp(.78rem,1.1vw,.9rem);color:var(--text-2);padding:clamp(4px,.6vw,7px) 0 clamp(4px,.6vw,7px) clamp(18px,2.5vw,24px);position:relative;line-height:1.6}
+.bullet-list li::before{content:'';position:absolute;left:0;top:clamp(10px,1.4vw,14px);width:7px;height:7px;border-radius:50%;background:var(--accent-1)}
+.bullet-list li.p::before{background:var(--accent-2)}
+.bullet-list li.g::before{background:var(--accent-3)}
+.bullet-list li.a::before{background:var(--accent-4)}
+.bullet-list li.pk::before{background:#ec4899}
+.bullet-list li.cy::before{background:#22d3ee}
+
+/* ═══════════════════════════════════════════════════
+   TABLES
+   ═══════════════════════════════════════════════════ */
+.data-tbl{width:100%;border-collapse:collapse;font-size:clamp(.6rem,.9vw,.72rem);margin:clamp(8px,1.2vw,14px) 0}
+.data-tbl th{background:linear-gradient(135deg,#1e3a6e,#1e3a8a);color:#fff;padding:clamp(5px,.8vw,8px) clamp(6px,1vw,10px);font-weight:600;text-align:center;border:1px solid #2d4a8a;font-family:var(--font-mono);font-size:clamp(.55rem,.8vw,.68rem);letter-spacing:.04em}
+.data-tbl td{padding:clamp(4px,.6vw,6px) clamp(6px,1vw,10px);text-align:center;border:1px solid #e2e8f0;color:#334155;font-weight:400}
+.data-tbl tr:nth-child(even) td{background:#f1f5f9}
+.data-tbl tr:nth-child(odd) td{background:#fff}
+.data-tbl tr.hl td{background:linear-gradient(135deg,#dbeafe,#eff6ff)!important;font-weight:600;color:#1e40af}
+.data-tbl td.pass{color:#059669;font-weight:700}
+
+/* ═══════════════════════════════════════════════════
+   PIPELINE FLOW
+   ═══════════════════════════════════════════════════ */
+.pipe{display:flex;align-items:center;gap:clamp(3px,.5vw,6px);margin:clamp(14px,2vw,20px) 0;flex-wrap:wrap}
+.pipe-step{background:rgba(15,23,42,.5);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:clamp(8px,1.2vw,12px) clamp(6px,1vw,10px);text-align:center;flex:1;min-width:clamp(70px,10vw,95px);transition:transform .3s}
+.pipe-step:hover{transform:translateY(-3px)}
+.pipe-step .num{font-family:var(--font-title);font-size:clamp(1.1rem,2vw,1.5rem)}
+.pipe-step .lbl{font-family:var(--font-mono);font-size:clamp(.42rem,.6vw,.5rem);color:var(--text-3);margin-top:2px;text-transform:uppercase;letter-spacing:.06em;line-height:1.4}
+.pipe-arr{font-size:clamp(.7rem,1vw,.9rem);color:var(--text-3)}
+
+/* ═══════════════════════════════════════════════════
+   STEP ITEMS
+   ═══════════════════════════════════════════════════ */
+.step-row{display:flex;gap:clamp(10px,1.5vw,14px);margin:clamp(8px,1.2vw,12px) 0;align-items:flex-start}
+.step-bar{width:4px;min-height:clamp(36px,5vw,50px);border-radius:2px;flex-shrink:0}
+.step-ttl{font-size:clamp(.72rem,1vw,.82rem);font-weight:700;margin-bottom:2px}
+.step-desc{font-size:clamp(.62rem,.85vw,.72rem);color:var(--text-3);line-height:1.55}
+
+/* ═══════════════════════════════════════════════════
+   TWO-COLUMN
+   ═══════════════════════════════════════════════════ */
+.two-col{display:flex;gap:clamp(16px,2.5vw,30px)}
+.two-col .col{flex:1;min-width:0}
+
+/* ═══════════════════════════════════════════════════
+   INFO CARD
+   ═══════════════════════════════════════════════════ */
+.info-box{border-left:4px solid var(--accent-1);background:rgba(15,23,42,.45);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:clamp(10px,1.5vw,16px) clamp(14px,2vw,20px);margin:clamp(10px,1.5vw,14px) 0}
+.info-box p{font-size:clamp(.7rem,.95vw,.8rem);color:var(--text-2);line-height:1.6;margin:0}
+.info-box.green{border-color:var(--accent-3)}.info-box.amber{border-color:var(--accent-4)}.info-box.purple{border-color:var(--accent-2)}.info-box.pink{border-color:#ec4899}
+
+/* ═══════════════════════════════════════════════════
+   TITLE SLIDE SPECIAL
+   ═══════════════════════════════════════════════════ */
+.title-center{text-align:center}
+.title-big{font-family:var(--font-title);font-size:clamp(2.8rem,6.5vw,4.8rem);color:var(--text-1);letter-spacing:.06em;line-height:1.05}
+.title-gradient{font-family:var(--font-title);font-size:clamp(2.8rem,6.5vw,4.8rem);background:linear-gradient(135deg,#3b82f6,#8b5cf6,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.06em;line-height:1.05}
+.title-authors{font-size:clamp(.85rem,1.3vw,1.05rem);color:var(--text-2);font-weight:600;margin-top:clamp(14px,2.5vw,24px)}
+.title-line{width:100px;height:3px;background:linear-gradient(90deg,var(--accent-2),var(--accent-1));border-radius:2px;margin:clamp(16px,2.5vw,24px) auto}
+.title-meta{font-size:clamp(.68rem,1vw,.82rem);color:var(--text-3);line-height:2}
+.title-meta .hl{color:var(--accent-1);font-weight:600}
+
+/* ═══════════════════════════════════════════════════
+   BOTTOM NAV BAR
+   ═══════════════════════════════════════════════════ */
+.nav-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,32px);padding:clamp(10px,1.5vw,16px) clamp(20px,4vw,40px);background:rgba(6,11,24,.75);backdrop-filter:blur(16px);border-top:1px solid rgba(148,163,184,.08)}
+.nav-btn{background:none;border:1px solid var(--glass-border);color:var(--text-2);width:clamp(36px,5vw,44px);height:clamp(36px,5vw,44px);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:clamp(.9rem,1.4vw,1.1rem);transition:all .25s}
+.nav-btn:hover{background:rgba(96,165,250,.12);color:var(--accent-1);border-color:var(--accent-1)}
+.nav-counter{font-family:var(--font-mono);font-size:clamp(.7rem,1vw,.85rem);color:var(--text-2);min-width:clamp(50px,8vw,70px);text-align:center;letter-spacing:.06em}
+.nav-counter .cur{color:var(--text-1);font-weight:600}
+.progress-track{flex:1;max-width:clamp(200px,30vw,400px);height:3px;background:rgba(148,163,184,.12);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));border-radius:2px;transition:width .5s ease}
+
+/* ═══════════════════════════════════════════════════
+   DEVELOPER MODE
+   ═══════════════════════════════════════════════════ */
+.dev-toggle{position:fixed;top:14px;left:14px;z-index:200;width:36px;height:36px;border-radius:50%;border:none;background:rgba(15,23,42,.6);color:var(--text-3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;opacity:0;transition:opacity .3s}
+.dev-toggle:hover,.dev-toggle.visible{opacity:1}
+.dev-toggle.on{background:var(--accent-1);color:#060b18;opacity:1}
+
+/* Dev Mode Hover Outlines */
+body.dev-mode [data-editable]:hover{outline:1.5px dashed var(--accent-1);outline-offset:3px;cursor:text}
+body.dev-mode [data-editable].editing{outline:2px solid var(--accent-1);outline-offset:3px;background:rgba(96,165,250,.06);border-radius:4px}
+
+/* Slide BG Placeholder in Dev Mode */
+.slide-bg-img .placeholder{display:none;position:absolute;inset:10%;border:2px dashed var(--text-3);border-radius:var(--radius);display:none;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:clamp(.6rem,.8vw,.7rem);color:var(--text-3);cursor:pointer;text-align:center;padding:20px;opacity:0;transition:opacity .3s}
+body.dev-mode .slide-bg-img .placeholder{display:flex;opacity:1}
+body.dev-mode .slide-bg-img.has-image .placeholder{opacity:.5;background:rgba(6,11,24,.6)}
+
+/* Image Editor Panel */
+.img-editor{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:300;width:min(90vw,440px);background:rgba(15,23,42,.85);backdrop-filter:blur(24px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:clamp(20px,3vw,32px);display:none;flex-direction:column;gap:16px}
+.img-editor.open{display:flex}
+.img-editor h3{font-family:var(--font-title);font-size:1.5rem;color:var(--text-1);letter-spacing:.04em}
+.img-editor label{font-family:var(--font-mono);font-size:.7rem;color:var(--text-2);text-transform:uppercase;letter-spacing:.08em}
+.img-editor select,.img-editor input[type=range]{width:100%;padding:6px 10px;background:rgba(30,41,59,.6);border:1px solid var(--glass-border);border-radius:6px;color:var(--text-1);font-family:var(--font-body);font-size:.8rem}
+.img-editor .btn-row{display:flex;gap:10px;margin-top:8px}
+.img-editor button{flex:1;padding:8px;border-radius:8px;border:none;cursor:pointer;font-family:var(--font-body);font-weight:600;font-size:.8rem;transition:transform .2s}
+.img-editor .btn-save{background:var(--accent-1);color:#060b18}
+.img-editor .btn-cancel{background:rgba(148,163,184,.12);color:var(--text-2);border:1px solid var(--glass-border)}
+.img-editor button:hover{transform:scale(1.03)}
+.overlay-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:250;display:none}
+.overlay-bg.open{display:block}
+
+/* ═══════════════════════════════════════════════════
+   THANK YOU
+   ═══════════════════════════════════════════════════ */
+.ty-text{font-family:var(--font-title);font-size:clamp(3rem,7vw,5rem);background:linear-gradient(135deg,var(--accent-1),var(--accent-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<!-- AMBIENT ORBS -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- DEVELOPER MODE TOGGLE -->
+<button class="dev-toggle" id="devToggle" title="Developer Mode">⚙</button>
+<input type="file" id="imgFileInput" accept="image/*" style="display:none">
+
+<!-- IMAGE EDITOR PANEL -->
+<div class="overlay-bg" id="overlayBg"></div>
+<div class="img-editor" id="imgEditor">
+    <h3>IMAGE SETTINGS</h3>
+    <label>Fit Mode</label>
+    <select id="imgFit"><option value="cover">Cover</option><option value="contain">Contain</option><option value="fill">Fill</option></select>
+    <label>Zoom (<span id="zoomVal">100</span>%)</label>
+    <input type="range" id="imgZoom" min="50" max="200" value="100">
+    <label>Position</label>
+    <select id="imgPos"><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="left">Left</option><option value="right">Right</option></select>
+    <div class="btn-row">
+        <button class="btn-save" id="imgSave">Apply</button>
+        <button class="btn-cancel" id="imgRemove">Remove</button>
+        <button class="btn-cancel" id="imgClose">Cancel</button>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 1: TITLE
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="slide active" data-slide="0">
+    <div class="slide-bg-img" data-bg="0"><div class="placeholder">Click to add<br>background image</div></div>
+    <div class="slide-content title-center">
+        <div class="anim-up slide-tag tag-blue">Machine Learning Project</div>
+        <p class="anim-up title-big">STUDENT ACADEMIC PERFORMANCE</p>
+        <p class="anim-up title-gradient">PREDICTION SYSTEM</p>
+        <p class="anim-up title-authors" data-editable>Sanu Mishra &bull; Mishika Maurya</p>
+        <div class="anim-up title-line"></div>
+        <div class="anim-up title-meta" data-editable>
+            <span class="hl">Best Model:</span> Ridge Regression &nbsp;|&nbsp;
+            <span class="hl">R² = 0.9460</span> &nbsp;|&nbsp; RMSE = 2.33<br>
+            Dataset: 1000 Students &nbsp;|&nbsp; 13 Features &nbsp;|&nbsp; 6 Models Compared
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 2: PROBLEM STATEMENT
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="1">
+    <div class="slide-bg-img" data-bg="1"><div class="placeholder">Click to add<br>background image</div></div>
+    <div class="slide-content">
+        <div class="anim-up slide-tag tag-amber">Chapter 01</div>
+        <h2 class="anim-up slide-heading" data-editable>PROBLEM <span class="gradient">STATEMENT</span></h2>
+        <p class="anim-up slide-sub" data-editable>Educational institutions face a persistent challenge: identifying students at risk of academic failure <strong style="color:var(--text-1)">before final examinations</strong>, when interventions are still possible. Traditional manual monitoring is subjective, inconsistent, and does not scale.</p>
+        <div class="anim-up section-label">Key Challenges</div>
+        <ul class="anim-up bullet-list">
+            <li data-editable>Single-variable indicators (e.g., attendance alone) are insufficient predictors of success</li>
+            <li class="p" data-editable>Faculty-based manual monitoring is subjective and does not scale across large populations</li>
+            <li class="g" data-editable>No data-driven system exists for early identification of at-risk students</li>
+            <li class="a" data-editable>Need for equitable predictions across gender and department subgroups</li>
+        </ul>
+        <div class="anim-up info-box amber">
+            <p data-editable><strong style="color:var(--accent-4)">Goal:</strong> Build an ML system that predicts student final exam scores (0–100) from multi-dimensional academic indicators, with R² ≥ 0.85 and RMSE ≤ 6.0 points.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 3: OBJECTIVES
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="2">
+    <div class="slide-bg-img" data-bg="2"><div class="placeholder">Click to add<br>background image</div></div>
+    <div class="slide-content">
+        <div class="anim-up slide-tag tag-purple">Chapter 02</div>
+        <h2 class="anim-up slide-heading" data-editable>PROJECT <span class="gradient">OBJECTIVES</span></h2>
+        <div class="anim-up section-label" style="color:var(--accent-2)">Primary Objective</div>
+        <p class="anim-up slide-sub" data-editable>Predict a student's final exam score (continuous, 0–100) from observable academic indicators collected during the semester, using supervised regression techniques.</p>
+        <div class="anim-up section-label" style="color:var(--accent-2)">Secondary Objectives</div>
+        <ul class="anim-up bullet-list">
+            <li class="p" data-editable>Identify the most important predictors of academic performance</li>
+            <li data-editable>Compare 6 regression algorithms with GridSearchCV hyperparameter tuning</li>
+            <li class="g" data-editable>Segment students into performance bands (Fail / Poor / Average / Good / Excellent)</li>
+            <li class="a" data-editable>Conduct fairness/bias audit across gender and department subgroups</li>
+            <li class="pk" data-editable>Build a reusable, serialized ML pipeline for deployment</li>
+            <li class="cy" data-editable>Create an interactive Streamlit web app for real-time predictions</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 4: DATASET DESCRIPTION
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="3">
+    <div class="slide-bg-img" data-bg="3"><div class="placeholder">Click to add<br>background image</div></div>
+    <div class="slide-content">
+        <div class="anim-up slide-tag tag-green">Chapter 03</div>
+        <h2 class="anim-up slide-heading" data-editable>DATASET <span class="gradient">DESCRIPTION</span></h2>
+        <div class="anim-up metric-grid">
+            <div class="glass-card metric-card"><div class="metric-val c-blue">1,000</div><div class="metric-lbl">Students</div></div>
+            <div class="glass-card metric-card"><div class="metric-val c-purple">13</div><div class="metric-lbl">Raw Features</div></div>
+            <div class="glass-card metric-card"><div class="metric-val c-green">11</div><div class="metric-lbl">Engineered</div></div>
+            <div class="glass-card metric-card"><div class="metric-val c-amber">~5%</div><div class="metric-lbl">Missing</div></div>
+            <div class="glass-card metric-card"><div class="metric-val c-cyan">50.65</div><div class="metric-lbl">Mean Score</div></div>
+        </div>
+        <table class="anim-up data-tbl">
+            <thead><tr><th>Feature</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td>attendance_pct</td><td>Float</td><td>% of classes attended</td></tr>
+                <tr><td>assignment_avg</td><td>Float</td><td>Average assignment score</td></tr>
+                <tr><td>internal_exam1 / exam2</td><td>Float</td><td>Internal assessment scores</td></tr>
+                <tr><td>study_hours_day</td><td>Float</td><td>Daily study hours</td></tr>
+                <tr><td>previous_gpa</td><td>Float</td><td>Prior semester GPA (0–10)</td></tr>
+                <tr><td>class_participation</td><td>Float</td><td>Participation rating (1–10)</td></tr>
+                <tr><td>library_visits</td><td>Int</td><td>Library visits per month</td></tr>
+                <tr><td>num_backlogs</td><td>Int</td><td>Failed/backlog subjects</td></tr>
+                <tr class="hl"><td><b>final_score</b></td><td><b>Float</b></td><td><b>TARGET — Final exam score (0–100)</b></td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 5: METHODOLOGY
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="4">
+    <div class="slide-bg-img" data-bg="4"><div class="placeholder">Click to add<br>background image</div></div>
+    <div class="slide-content">
+        <div class="anim-up slide-tag tag-blue">Chapter 04</div>
+        <h2 class="anim-up slide-heading" data-editable>METHODOLOGY</h2>
+        <p class="anim-up slide-sub" data-editable>7-Stage End-to-End Machine Learning Pipeline</p>
+        <div class="anim-up pipe">
+            <div class="pipe-step"><div class="num c-blue">1</div><div class="lbl">Data Gen</div></div><span class="pipe-arr">→</span>
+            <div class="pipe-step"><div class="num c-purple">2</div><div class="lbl">Cleaning</div></div><span class="pipe-arr">→</span>
+            <div class="pipe-step"><div class="num c-green">3</div><div class="lbl">Feature Eng</div></div><span class="pipe-arr">→</span>
+            <div class="pipe-step"><div class="num c-amber">4</div><div class="lbl">Training</div></div><span class="pipe-arr">→</span>
+            <div class="pipe-step"><div class="num c-pink">5</div><div class="lbl">Evaluation</div></div><span class="pipe-arr">→</span>
+            <div class="pipe-step"><div class="num c-cyan">6</div><div class="lbl">Visual</div></div><span class="pipe-arr">→</span>
+            <div class="pipe-step"><div class="num c-blue">7</div><div class="lbl">Serialize</div></div>
+        </div>
+        <div class="anim-up section-label">Key Decisions</div>
+        <ul class="anim-up bullet-list">
+            <li data-editable>Problem framing: <b style="color:var(--text-1)">Regression</b> (predict exact score) over Classification</li>
+            <li class="p" data-editable>Train/Test Split: 80/20 with random_state=42 for reproducibility</li>
+            <li class="g" data-editable>Validation: 5-Fold Cross-Validation (KFold, shuffle=True)</li>
+            <li class="a" data-editable>Scaling: StandardScaler — fit on training set only, transform both</li>
+            <li class="pk" data-editable>Tuning: Exhaustive GridSearchCV across all hyperparameter grids</li>
+            <li class="cy" data-editable>Metric: R² primary, RMSE tiebreaker, MAE + MAPE supplementary</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 6: DATA PREPROCESSING
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="5">
+    <div class="slide-bg-img" data-bg="5"><div class="placeholder">Click to add<br>background image</div></div>
+    <div class="slide-content">
+        <div class="anim-up slide-tag tag-purple">Chapter 05</div>
+        <h2 class="anim-up slide-heading" data-editable>DATA <span class="gradient">PREPROCESSING</span></h2>
+        <div class="anim-up step-row"><div class="step-bar" style="background:var(--accent-1)"></div><div><div class="step-ttl" style="color:var(--accent-1)" data-editable>Step 1: Column Removal</div><div class="step-desc" data-editable>Dropped student_id (non-predictive unique identifier)</div></div></div>
+        <div class="anim-up step-row"><div class="step-bar" style="background:var(--accent-2)"></div><div><div class="step-ttl" style="color:var(--accent-2)" data-editable>Step 2: Duplicate Removal</div><div class="step-desc" data-editable>Identified and removed exact duplicate records to prevent data leakage</div></div></div>
+        <div class="anim-up step-row"><div class="step-bar" style="background:var(--accent-3)"></div><div><div class="step-ttl" style="color:var(--accent-3)" data-editable>Step 3: Outlier Handling (IQR Winsorization)</div><div class="step-desc" data-editable>Capped outliers at Q1−1.5×IQR and Q3+1.5×IQR — 67 outliers across 8 features</div></div></div>
+        <div class="anim-up step-row"><div class="step-bar" style="background:var(--accent-4)"></div><div><div class="step-ttl" style="color:var(--accent-4)" data-editable>Step 4: Missingness Indicator Flags</div><div class="step-desc" data-editable>Binary flags before imputation to capture MNAR (Missing Not At Random) patterns</div></div></div>
+        <div class="anim-up step-row"><div class="step-bar" style="background:#fb923c"></div><div><div class="step-ttl" style="color:#fb923c" data-editable>Step 5: Median Imputation</div><div class="step-desc" data-editable>Robust to outlier skew — sklearn SimpleImputer to 3 columns (~5% each)</div></div></div>
+        <div class="anim-up step-row"><div class="step-bar" style="background:#ec4899"></div><div><div class="step-ttl" style="color:#ec4899" data-editable>Step 6: Feature Scaling (StandardScaler)</div><div class="step-desc" data-editable>Zero mean, unit variance — fit on train only, applied to both train and test sets</div></div></div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 7: EDA
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="6">
+    <div class="slide-bg-img" data-bg="6"><div class="placeholder">Click to add<br>background image</div></div>
+    <div class="slide-content">
+        <div class="anim-up slide-tag tag-green">Chapter 06</div>
+        <h2 class="anim-up slide-heading" data-editable>EXPLORATORY DATA <span class="gradient">ANALYSIS</span></h2>
+        <div class="anim-up two-col">
+            <div class="col">
+                <div class="section-label" style="color:var(--accent-3)">Top Features by |Correlation|</div>
+                <table class="data-tbl">
+                    <thead><tr><th>#</th><th>Feature</th><th>|r|</th></tr></thead>
+                    <tbody>
+                        <tr class="hl"><td>1</td><td>academic_index</td><td><b>0.948</b></td></tr>
+                        <tr><td>2</td><td>gpa_attendance_intxn</td><td>0.895</td></tr>
+                        <tr><td>3</td><td>internal_exam1</td><td>0.893</td></tr>
+                        <tr><td>4</td><td>internal_avg</td><td>0.893</td></tr>
+                        <tr><td>5</td><td>internal_exam2</td><td>0.863</td></tr>
+                        <tr><td>6</td><td>previous_gpa</td><td>0.855</td></tr>
+                        <tr><td>7</td><td>assignment_avg</td><td>0.840</td></tr>
+                        <tr><td>8</td><td>attendance_pct</td><td>0.818</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col">
+                <div class="section-label" style="color:var(--accent-3)">Key Insights</div>
+                <ul class="bullet-list">
+                    <li class="g" data-editable>Target normally distributed (μ=50.65, σ=10.95)</li>
+                    <li data-editable>academic_index is the strongest predictor (r=0.948)</li>
+                    <li class="p" data-editable>Attendance shows strong linear relationship (r=0.818)</li>
+                    <li class="a" data-editable>Missing values in 3 columns (~5% each)</li>
+                    <li class="pk" data-editable>No severe multicollinearity after engineering</li>
+                </ul>
+                <div class="info-box green" style="margin-top:10px"><p data-editable><b style="color:var(--accent-3)">Key Finding:</b> Composite features (academic_index) outperform individual raw features as predictors.</p></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 8: FEATURE ENGINEERING
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="7">
+    <div class="slide-bg-img" data-bg="7"><div class="placeholder">Click to add<br>background image</div></div>
+    <div class="slide-content">
+        <div class="anim-up slide-tag tag-amber">Chapter 07</div>
+        <h2 class="anim-up slide-heading" data-editable>FEATURE <span class="gradient">ENGINEERING</span></h2>
+        <p class="anim-up slide-sub" data-editable>11 engineered features created from domain knowledge:</p>
+        <table class="anim-up data-tbl">
+            <thead><tr><th>Feature</th><th>Formula</th><th>Rationale</th></tr></thead>
+            <tbody>
+                <tr><td>internal_avg</td><td>(exam1 + exam2) / 2</td><td>Consolidated assessment</td></tr>
+                <tr><td>internal_consistency</td><td>std(exam1, exam2)</td><td>Performance variance</td></tr>
+                <tr class="hl"><td><b>academic_index</b></td><td>0.4×int + 0.3×assign + 0.3×gpa×10</td><td>Composite strength</td></tr>
+                <tr><td>attendance_bin</td><td>Binned → 5 ordinal bands</td><td>Non-linear effects</td></tr>
+                <tr><td>study_efficiency</td><td>hours × attendance/100</td><td>Effective study time</td></tr>
+                <tr><td>engagement_score</td><td>participation + library</td><td>Holistic engagement</td></tr>
+                <tr><td>backlog_penalty</td><td>1 if backlogs &gt; 0</td><td>Binary risk flag</td></tr>
+                <tr><td>high_performer_flag</td><td>1 if GPA ≥ 8</td><td>Top-tier indicator</td></tr>
+                <tr><td>gpa_attendance_intxn</td><td>GPA × attendance</td><td>Interaction effect</td></tr>
+                <tr><td>exam_trend</td><td>exam2 − exam1</td><td>Performance trajectory</td></tr>
+                <tr><td>total_academic_load</td><td>semester × backlogs</td><td>Cumulative stress</td></tr>
+            </tbody>
+        </table>
+        <div class="anim-up info-box"><p data-editable><b style="color:var(--accent-1)">Encoding:</b> One-Hot (drop_first=True) for gender & department → Total features: <b style="color:var(--text-1)">29</b></p></div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 9: MODELS USED
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="8">
+    <div class="slide-bg-img" data-bg="8"><div class="placeholder">Click to add<br>background image</div></div>
+    <div class="slide-content">
+        <div class="anim-up slide-tag tag-blue">Chapter 08</div>
+        <h2 class="anim-up slide-heading" data-editable>MODELS <span class="gradient">USED</span></h2>
+        <p class="anim-up slide-sub" data-editable>6 regression models trained with exhaustive GridSearchCV:</p>
+        <table class="anim-up data-tbl">
+            <thead><tr><th>Model</th><th>Type</th><th>Regularization</th><th>Key Idea</th></tr></thead>
+            <tbody>
+                <tr><td>Linear Regression</td><td>Linear</td><td>None</td><td>OLS baseline</td></tr>
+                <tr class="hl"><td><b>Ridge Regression ⭐</b></td><td>Linear</td><td>L2 (α)</td><td>Handles collinearity</td></tr>
+                <tr><td>Lasso Regression</td><td>Linear</td><td>L1 (α)</td><td>Feature selection</td></tr>
+                <tr><td>Decision Tree</td><td>Non-linear</td><td>Depth + Pruning</td><td>Interpretable splits</td></tr>
+                <tr><td>Random Forest</td><td>Ensemble</td><td>Bagging</td><td>Variance reduction</td></tr>
+                <tr><td>Gradient Boosting</td><td>Ensemble</td><td>Boosting</td><td>Sequential correction</td></tr>
+            </tbody>
+        </table>
+        <div class="anim-up section-label">Best Hyperparameters</div>
+        <table class="anim-up data-tbl">
+            <thead><tr><th>Model</th><th>Tuned Parameters</th></tr></thead>
+            <tbody>
+                <tr><td>Ridge</td><td>alpha = 5.0</td></tr>
+                <tr><td>Lasso</td><td>alpha = 0.05</td></tr>
+                <tr><td>Decision Tree</td><td>max_depth=5, min_samples_split=10</td></tr>
+                <tr><td>Random Forest</td><td>n_estimators=150, max_depth=12</td></tr>
+                <tr><td>Gradient Boosting</td><td>n_estimators=150, lr=0.05, depth=3</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 10: RESULTS
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="9">
+    <div class="slide-bg-img" data-bg="9"><div class="placeholder">Click to add<br>background image</div></div>
+    <div class="slide-content">
+        <div class="anim-up slide-tag tag-green">Chapter 09</div>
+        <h2 class="anim-up slide-heading" data-editable>RESULTS</h2>
+        <div class="anim-up metric-grid">
+            <div class="glass-card metric-card"><div class="metric-val c-green">0.9460</div><div class="metric-lbl">Test R²</div></div>
+            <div class="glass-card metric-card"><div class="metric-val c-blue">2.33</div><div class="metric-lbl">RMSE</div></div>
+            <div class="glass-card metric-card"><div class="metric-val c-purple">1.85</div><div class="metric-lbl">MAE</div></div>
+            <div class="glass-card metric-card"><div class="metric-val c-amber">3.79%</div><div class="metric-lbl">MAPE</div></div>
+            <div class="glass-card metric-card"><div class="metric-val c-pink">0.9425</div><div class="metric-lbl">CV R²</div></div>
+        </div>
+        <table class="anim-up data-tbl">
+            <thead><tr><th>Model</th><th>RMSE</th><th>MAE</th><th>R²</th><th>MAPE</th><th>CV R²</th></tr></thead>
+            <tbody>
+                <tr><td>Linear Regression</td><td>2.35</td><td>1.88</td><td>0.9450</td><td>3.84%</td><td>0.9424</td></tr>
+                <tr class="hl"><td><b>Ridge Regression ⭐</b></td><td><b>2.33</b></td><td><b>1.85</b></td><td><b>0.9460</b></td><td><b>3.79%</b></td><td><b>0.9425</b></td></tr>
+                <tr><td>Lasso Regression</td><td>2.33</td><td>1.86</td><td>0.9457</td><td>3.80%</td><td>0.9431</td></tr>
+                <tr><td>Decision Tree</td><td>3.36</td><td>2.64</td><td>0.8873</td><td>5.49%</td><td>0.8956</td></tr>
+                <tr><td>Random Forest</td><td>2.81</td><td>2.24</td><td>0.9214</td><td>4.55%</td><td>0.9235</td></tr>
+                <tr><td>Gradient Boosting</td><td>2.68</td><td>2.15</td><td>0.9284</td><td>4.38%</td><td>0.9306</td></tr>
+            </tbody>
+        </table>
+        <div class="anim-up info-box green"><p data-editable><b style="color:var(--accent-3)">Ridge Regression</b> explains <b style="color:var(--text-1)">94.6%</b> of variance with prediction error of only ±2.33 score points.</p></div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 11: DEMO / DASHBOARD
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="10">
+    <div class="slide-bg-img" data-bg="10"><div class="placeholder">Click to add<br>Dashboard screenshot</div></div>
+    <div class="slide-content">
+        <div class="anim-up slide-tag tag-purple">Chapter 10</div>
+        <h2 class="anim-up slide-heading" data-editable>DEMO: <span class="gradient">DASHBOARD & WEB APP</span></h2>
+        <div class="anim-up two-col">
+            <div class="col">
+                <div class="section-label" style="color:var(--accent-2)">12-Panel Dashboard</div>
+                <ul class="bullet-list">
+                    <li class="pk" data-editable>Final Score Distribution Histogram</li>
+                    <li data-editable>Feature Correlation Heatmap</li>
+                    <li class="g" data-editable>Model Comparison — R² and RMSE</li>
+                    <li class="p" data-editable>Actual vs Predicted Scatter Plot</li>
+                    <li class="a" data-editable>Residual Plot (Homoscedasticity)</li>
+                    <li class="cy" data-editable>Feature Importance (Gradient Boosting)</li>
+                    <li data-editable>Attendance / Study Hours / GPA vs Score</li>
+                    <li class="g" data-editable>5-Fold CV R² Comparison</li>
+                    <li class="a" data-editable>Performance Band Distribution</li>
+                </ul>
+            </div>
+            <div class="col">
+                <div class="section-label" style="color:var(--accent-2)">Streamlit Web App</div>
+                <ul class="bullet-list">
+                    <li class="pk" data-editable>Interactive sliders for all student features</li>
+                    <li data-editable>Real-time score prediction with band</li>
+                    <li class="g" data-editable>Student profile summary table</li>
+                    <li class="p" data-editable>Personalized academic recommendations</li>
+                    <li class="a" data-editable>Model info sidebar with metrics</li>
+                </ul>
+                <div class="info-box purple" style="margin-top:12px"><p data-editable><b style="color:var(--accent-2)">Tech:</b> Python • scikit-learn • pandas • matplotlib • seaborn • Streamlit • fpdf2</p></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 12: FAIRNESS AUDIT
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="11">
+    <div class="slide-bg-img" data-bg="11"><div class="placeholder">Click to add<br>background image</div></div>
+    <div class="slide-content">
+        <div class="anim-up slide-tag tag-green">Chapter 11</div>
+        <h2 class="anim-up slide-heading" data-editable>FAIRNESS & <span class="gradient">BIAS AUDIT</span></h2>
+        <div class="anim-up two-col">
+            <div class="col">
+                <div class="section-label">Gender Subgroup</div>
+                <table class="data-tbl"><thead><tr><th>Gender</th><th>n</th><th>R²</th></tr></thead>
+                <tbody><tr><td>Male</td><td>95</td><td><b>0.9474</b></td></tr><tr><td>Female</td><td>105</td><td><b>0.9441</b></td></tr></tbody></table>
+                <div class="info-box green" style="margin-top:10px"><p data-editable>Gender parity: <b style="color:var(--accent-3)">0.004 R²</b> (threshold: 0.05) ✅</p></div>
+            </div>
+            <div class="col">
+                <div class="section-label">Department Subgroup</div>
+                <table class="data-tbl"><thead><tr><th>Dept</th><th>n</th><th>R²</th></tr></thead>
+                <tbody>
+                    <tr><td>CS</td><td>37</td><td>0.9229</td></tr>
+                    <tr><td>IT</td><td>43</td><td>0.9307</td></tr>
+                    <tr><td>ECE</td><td>44</td><td>0.9384</td></tr>
+                    <tr class="hl"><td>ME</td><td>30</td><td><b>0.9744</b></td></tr>
+                    <tr><td>CE</td><td>46</td><td>0.9354</td></tr>
+                </tbody></table>
+            </div>
+        </div>
+        <div class="anim-up info-box green" style="margin-top:10px"><p data-editable style="font-size:clamp(.75rem,1.05vw,.88rem)"><b style="color:var(--accent-3);font-size:1.1em">✅ FAIRNESS AUDIT: PASSED</b> — All subgroups R² &gt; 0.92. No systematic bias detected across gender or department.</p></div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 13: CONCLUSION
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="12">
+    <div class="slide-bg-img" data-bg="12"><div class="placeholder">Click to add<br>background image</div></div>
+    <div class="slide-content">
+        <div class="anim-up slide-tag tag-green">Chapter 12</div>
+        <h2 class="anim-up slide-heading" data-editable>CONCLUSION</h2>
+        <ul class="anim-up bullet-list">
+            <li class="g" data-editable>Built an end-to-end ML pipeline with <b style="color:var(--text-1)">94.6% variance explained</b> (R² = 0.9460)</li>
+            <li class="p" data-editable><b style="color:var(--text-1)">Ridge Regression</b> selected — outperforms 5 others with RMSE of only 2.33 points</li>
+            <li data-editable>Attendance, assignments, and <b style="color:var(--text-1)">academic_index</b> are the strongest predictors</li>
+            <li class="a" data-editable>Fairness audit confirms equitable predictions — gender parity within 0.004 R²</li>
+            <li class="pk" data-editable>Deployed as interactive Streamlit web app with real-time prediction & recommendations</li>
+        </ul>
+        <div class="anim-up section-label" style="color:var(--accent-3)">Success Criteria</div>
+        <table class="anim-up data-tbl">
+            <thead><tr><th>Criteria</th><th>Target</th><th>Achieved</th><th>Status</th></tr></thead>
+            <tbody>
+                <tr><td>Test R²</td><td>≥ 0.85</td><td>0.9460</td><td class="pass">✅ PASSED</td></tr>
+                <tr><td>RMSE</td><td>≤ 6.0</td><td>2.33</td><td class="pass">✅ PASSED</td></tr>
+                <tr><td>CV R²</td><td>≥ 0.55</td><td>0.9425</td><td class="pass">✅ PASSED</td></tr>
+                <tr><td>MAPE</td><td>≤ 10%</td><td>3.79%</td><td class="pass">✅ PASSED</td></tr>
+                <tr><td>Models</td><td>≥ 4</td><td>6</td><td class="pass">✅ PASSED</td></tr>
+                <tr><td>Fairness</td><td>R² ±0.05</td><td>0.004</td><td class="pass">✅ PASSED</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 14: FUTURE SCOPE
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="13">
+    <div class="slide-bg-img" data-bg="13"><div class="placeholder">Click to add<br>background image</div></div>
+    <div class="slide-content">
+        <div class="anim-up slide-tag tag-purple">Chapter 13</div>
+        <h2 class="anim-up slide-heading" data-editable>FUTURE <span class="gradient">SCOPE</span></h2>
+        <div class="anim-up step-row"><div class="step-bar" style="background:var(--accent-1)"></div><div><div class="step-ttl" style="color:var(--accent-1)" data-editable>Real-World Data Integration</div><div class="step-desc" data-editable>Integrate actual student records from LMS platforms (Moodle, Blackboard, Canvas).</div></div></div>
+        <div class="anim-up step-row"><div class="step-bar" style="background:var(--accent-2)"></div><div><div class="step-ttl" style="color:var(--accent-2)" data-editable>Advanced Models (XGBoost, LightGBM, LSTM)</div><div class="step-desc" data-editable>Explore gradient boosting variants and neural networks for temporal patterns.</div></div></div>
+        <div class="anim-up step-row"><div class="step-bar" style="background:var(--accent-3)"></div><div><div class="step-ttl" style="color:var(--accent-3)" data-editable>Explainability with SHAP Values</div><div class="step-desc" data-editable>Per-student feature contribution analysis for transparent educator reports.</div></div></div>
+        <div class="anim-up step-row"><div class="step-bar" style="background:var(--accent-4)"></div><div><div class="step-ttl" style="color:var(--accent-4)" data-editable>FastAPI REST Deployment</div><div class="step-desc" data-editable>REST endpoint for programmatic real-time predictions, enabling LMS/SIS integration.</div></div></div>
+        <div class="anim-up step-row"><div class="step-bar" style="background:#fb923c"></div><div><div class="step-ttl" style="color:#fb923c" data-editable>Temporal Features & Dynamic Risk</div><div class="step-desc" data-editable>Capture score trends across weeks and semesters for continuous monitoring.</div></div></div>
+        <div class="anim-up step-row"><div class="step-bar" style="background:#ec4899"></div><div><div class="step-ttl" style="color:#ec4899" data-editable>Student Self-Monitoring Dashboard</div><div class="step-desc" data-editable>Student-facing interface showing predicted trajectory and personalized suggestions.</div></div></div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 15: THANK YOU
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="14">
+    <div class="slide-bg-img" data-bg="14"><div class="placeholder">Click to add<br>background image</div></div>
+    <div class="slide-content title-center">
+        <div class="anim-up" style="margin-top:clamp(20px,5vh,60px)">
+            <p class="ty-text">THANK YOU!</p>
+        </div>
+        <p class="anim-up title-authors" data-editable>Sanu Mishra &bull; Mishika Maurya</p>
+        <div class="anim-up title-line"></div>
+        <div class="anim-up title-meta" data-editable>
+            Student Academic Performance Prediction System<br>
+            Ridge Regression &nbsp;|&nbsp; R² = 0.9460 &nbsp;|&nbsp; RMSE = 2.33 &nbsp;|&nbsp; 6 Models<br>
+            <span style="color:var(--accent-3)">All Success Criteria PASSED ✅</span>
+        </div>
+        <p class="anim-up" style="margin-top:clamp(20px,4vh,40px);font-family:var(--font-mono);font-size:clamp(.55rem,.75vw,.65rem);color:var(--text-3)">
+            Built with Python • scikit-learn • pandas • matplotlib • Streamlit • fpdf2
+        </p>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BOTTOM NAVIGATION BAR
+     ═══════════════════════════════════════════════════════════════ -->
+<nav class="nav-bar">
+    <button class="nav-btn" id="prevBtn" aria-label="Previous">←</button>
+    <div class="nav-counter"><span class="cur" id="curSlide">01</span> / <span id="totalSlides">15</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:6.67%"></div></div>
+    <button class="nav-btn" id="nextBtn" aria-label="Next">→</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     JAVASCRIPT
+     ═══════════════════════════════════════════════════════════════ -->
+<script>
+(function(){
+    const PREFIX = 'sapp_';
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    let current = 0;
+    let devMode = false;
+    let editingSlideForImg = null;
+
+    // ── Navigation ──
+    function goTo(idx) {
+        if (idx < 0 || idx >= total) return;
+        slides[current].classList.remove('active');
+        current = idx;
+        slides[current].classList.add('active');
+        document.getElementById('curSlide').textContent = String(current + 1).padStart(2, '0');
+        document.getElementById('progressFill').style.width = ((current + 1) / total * 100) + '%';
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+    document.addEventListener('keydown', (e) => {
+        if (document.querySelector('[contenteditable="true"]') === document.activeElement) return;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); goTo(current + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(current - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+        else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+    });
+
+    // ── Dev Mode Toggle ──
+    const devToggle = document.getElementById('devToggle');
+    const devArea = document.querySelector('.dev-toggle');
+
+    // Show gear on hover near top-left
+    document.addEventListener('mousemove', (e) => {
+        if (e.clientX < 60 && e.clientY < 60) devArea.classList.add('visible');
+        else if (!devMode) devArea.classList.remove('visible');
+    });
+
+    devToggle.addEventListener('click', () => {
+        devMode = !devMode;
+        document.body.classList.toggle('dev-mode', devMode);
+        devToggle.classList.toggle('on', devMode);
+    });
+
+    // ── Content Editing ──
+    document.addEventListener('dblclick', (e) => {
+        if (!devMode) return;
+        const el = e.target.closest('[data-editable]');
+        if (!el) return;
+        el.contentEditable = 'true';
+        el.classList.add('editing');
+        el.focus();
+    });
+
+    document.addEventListener('focusout', (e) => {
+        if (!e.target.matches || !e.target.matches('[contenteditable="true"]')) return;
+        e.target.contentEditable = 'false';
+        e.target.classList.remove('editing');
+        saveAllEdits();
+    });
+
+    function saveAllEdits() {
+        const editables = document.querySelectorAll('[data-editable]');
+        const data = {};
+        editables.forEach((el, i) => { data[i] = el.innerHTML; });
+        localStorage.setItem(PREFIX + 'edits', JSON.stringify(data));
+    }
+
+    function loadEdits() {
+        const raw = localStorage.getItem(PREFIX + 'edits');
+        if (!raw) return;
+        try {
+            const data = JSON.parse(raw);
+            const editables = document.querySelectorAll('[data-editable]');
+            editables.forEach((el, i) => { if (data[i] !== undefined) el.innerHTML = data[i]; });
+        } catch(e) {}
+    }
+
+    // ── Background Image System ──
+    const imgInput = document.getElementById('imgFileInput');
+    const imgEditor = document.getElementById('imgEditor');
+    const overlayBg = document.getElementById('overlayBg');
+    const imgFit = document.getElementById('imgFit');
+    const imgZoom = document.getElementById('imgZoom');
+    const imgPos = document.getElementById('imgPos');
+    const zoomVal = document.getElementById('zoomVal');
+
+    imgZoom.addEventListener('input', () => { zoomVal.textContent = imgZoom.value; });
+
+    // Click placeholder to select image
+    document.addEventListener('click', (e) => {
+        if (!devMode) return;
+        const placeholder = e.target.closest('.placeholder');
+        if (!placeholder) return;
+        const bgEl = placeholder.closest('.slide-bg-img');
+        editingSlideForImg = bgEl.dataset.bg;
+        imgInput.click();
+    });
+
+    imgInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file || editingSlideForImg === null) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            // Compress: draw on canvas
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const maxW = 1600;
+                let w = img.width, h = img.height;
+                if (w > maxW) { h = h * maxW / w; w = maxW; }
+                canvas.width = w; canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                const compressed = canvas.toDataURL('image/webp', 0.7);
+                // Store temporarily and open editor
+                imgEditor._tempData = compressed;
+                imgFit.value = 'cover'; imgZoom.value = 100; zoomVal.textContent = '100'; imgPos.value = 'center';
+                openImgEditor();
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        imgInput.value = '';
+    });
+
+    function openImgEditor() { imgEditor.classList.add('open'); overlayBg.classList.add('open'); }
+    function closeImgEditor() { imgEditor.classList.remove('open'); overlayBg.classList.remove('open'); }
+
+    document.getElementById('imgSave').addEventListener('click', () => {
+        if (editingSlideForImg === null) return;
+        applyBgImage(editingSlideForImg, imgEditor._tempData, imgFit.value, imgZoom.value, imgPos.value);
+        saveBgImages();
+        closeImgEditor();
+    });
+
+    document.getElementById('imgRemove').addEventListener('click', () => {
+        if (editingSlideForImg === null) return;
+        removeBgImage(editingSlideForImg);
+        saveBgImages();
+        closeImgEditor();
+    });
+
+    document.getElementById('imgClose').addEventListener('click', closeImgEditor);
+    overlayBg.addEventListener('click', closeImgEditor);
+
+    function applyBgImage(idx, dataUrl, fit, zoom, pos) {
+        const el = document.querySelector(`.slide-bg-img[data-bg="${idx}"]`);
+        if (!el) return;
+        el.style.backgroundImage = `url(${dataUrl})`;
+        el.style.backgroundSize = fit === 'fill' ? '100% 100%' : (zoom != 100 ? `${zoom}%` : fit);
+        el.style.backgroundPosition = pos;
+        el.classList.add('has-image');
+    }
+
+    function removeBgImage(idx) {
+        const el = document.querySelector(`.slide-bg-img[data-bg="${idx}"]`);
+        if (!el) return;
+        el.style.backgroundImage = '';
+        el.style.backgroundSize = '';
+        el.style.backgroundPosition = '';
+        el.classList.remove('has-image');
+    }
+
+    function saveBgImages() {
+        const data = {};
+        document.querySelectorAll('.slide-bg-img').forEach(el => {
+            const idx = el.dataset.bg;
+            if (el.classList.contains('has-image')) {
+                data[idx] = {
+                    url: el.style.backgroundImage.replace(/^url\(["']?/, '').replace(/["']?\)$/, ''),
+                    size: el.style.backgroundSize,
+                    pos: el.style.backgroundPosition
+                };
+            }
+        });
+        try { localStorage.setItem(PREFIX + 'images', JSON.stringify(data)); } catch(e) {}
+    }
+
+    function loadBgImages() {
+        const raw = localStorage.getItem(PREFIX + 'images');
+        if (!raw) return;
+        try {
+            const data = JSON.parse(raw);
+            Object.entries(data).forEach(([idx, cfg]) => {
+                const el = document.querySelector(`.slide-bg-img[data-bg="${idx}"]`);
+                if (!el) return;
+                el.style.backgroundImage = `url(${cfg.url})`;
+                el.style.backgroundSize = cfg.size;
+                el.style.backgroundPosition = cfg.pos;
+                el.classList.add('has-image');
+            });
+        } catch(e) {}
+    }
+
+    // ── Init ──
+    loadEdits();
+    loadBgImages();
+    document.getElementById('totalSlides').textContent = String(total).padStart(2, '0');
+})();
+</script>
+</body>
+</html>
